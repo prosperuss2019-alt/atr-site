@@ -1,0 +1,1550 @@
+{
+ "brand": [
+  {
+   "type": "brand_banner",
+   "desktop": {
+    "src": "/img/aplus/brand/m1-d.jpg",
+    "alt": "ATR off-road avvessories",
+    "w": 1600,
+    "h": 683
+   }
+  },
+  {
+   "type": "brand_about",
+   "headline": "",
+   "text": "",
+   "img": null
+  },
+  {
+   "type": "brand_media",
+   "headline": "",
+   "text": "Developed and tested in California desert conditions. Real-world performance you can trust when recovery matters.",
+   "img": {
+    "src": "/img/aplus/brand/m3.jpg",
+    "alt": "Developed and tested in California desert conditions",
+    "w": 719,
+    "h": 900
+   }
+  },
+  {
+   "type": "skip",
+   "module": "BRAND_STORY_FOUR_ASIN"
+  },
+  {
+   "type": "brand_faq",
+   "items": [],
+   "raw_keys": [
+    "questionAnswerPairs"
+   ]
+  }
+ ],
+ "kit": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Complete Recovery Kit",
+   "headline": "One System. Real Recovery.",
+   "text": "Tree saver, recovery ring, and soft shackles built to work as one system. The tree saver protects the anchor and spreads load, soft shackles provide a safe connection without metal, and the recovery ring ensures smooth, controlled pulling. Reliable performance in real off-road conditions.",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/kit/m2-d.jpg",
+    "alt": "A complete recovery solution with a tree saver, recovery ring, and soft shackles",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/kit/m2-m.jpg",
+    "alt": "A complete recovery solution with a tree saver, recovery ring, and soft shackles",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "compare",
+   "headline": "What’s Included in the Kit",
+   "products": [
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Recovery Kit"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "Tree Saver Strap"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles"
+    },
+    {
+     "asin": "B0G1QBJR2C",
+     "title": "Recovery Ring"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Primary Function",
+     "kind": "input-field",
+     "cells": [
+      "Complete recovery system",
+      "Anchor point",
+      "Flexible connection",
+      "Load redirection"
+     ]
+    },
+    {
+     "name": "Size",
+     "kind": "input-field",
+     "cells": [
+      "Full setup",
+      "3.5” x 8 ft",
+      "1/2” x 24”",
+      "Standard size"
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "input-field",
+     "cells": [
+      "Mixed system",
+      "Heavy-duty polyester",
+      "UHMWPE synthetic fiber",
+      "Billet Aluminum"
+     ]
+    },
+    {
+     "name": "Included in Kit",
+     "kind": "input-field",
+     "cells": [
+      "Full set",
+      "✔",
+      "✔ (Pair)",
+      "✔"
+     ]
+    },
+    {
+     "name": "Key Advantage",
+     "kind": "input-field",
+     "cells": [
+      "Ready-to-use setup",
+      "Protects anchor",
+      "Safer than metal",
+      "Reduces friction"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/kit/m5-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/kit/m5-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "ring": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Recovery Ring System",
+   "headline": "Redirect Force. Stay in Control.",
+   "text": "The recovery ring redirects load smoothly, reducing friction and stress on the system. Used with a soft shackle, it provides a safer, more controlled pull without metal components. Built for consistent performance in mud, water, and real off-road recovery conditions.",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/ring/m2-d.jpg",
+    "alt": "Recovery ring used with soft shackle on off-road vehicle during recovery in mud and water",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/ring/m2-m.jpg",
+    "alt": "Recovery ring used with soft shackle on off-road vehicle during recovery in mud and water",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "compare",
+   "headline": "What to Use with a Recovery Ring",
+   "products": [
+    {
+     "asin": "B0G1QBJR2C",
+     "title": "Recovery Ring"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "Tree Saver Strap"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Recovery Kit"
+    },
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "Soft Shackles 66,200 lbs"
+    },
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap 36,000 lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "66,000 lbs",
+      "41,200 lbs",
+      "36,000 lbs",
+      "Up to 66,000 lbs (ring)",
+      "66,200 lbs",
+      "36,000 lbs",
+      "22,200 lbs"
+     ]
+    },
+    {
+     "name": "Size",
+     "kind": "input-field",
+     "cells": [
+      "Standard size",
+      "1/2” x 24”",
+      "3.5” x 8 ft",
+      "Full setup",
+      "3/4” × 24”",
+      "3.5\" x 20ft",
+      "3″ x 20 ft"
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "input-field",
+     "cells": [
+      "Billet Aluminum",
+      "UHMWPE synthetic fiber",
+      "Heavy-duty polyester",
+      "Mixed system",
+      "UHMWPE synthetic fiber",
+      "Heavy-duty polyester",
+      "Heavy-duty polyester"
+     ]
+    },
+    {
+     "name": "Primary Function",
+     "kind": "input-field",
+     "cells": [
+      "Load redirection",
+      "Flexible connection",
+      "Anchor point",
+      "Complete recovery system",
+      "Flexible connection",
+      "Vehicle recovery",
+      "Vehicle recovery"
+     ]
+    },
+    {
+     "name": "Key Advantage",
+     "kind": "input-field",
+     "cells": [
+      "Reduces friction",
+      "Safer than metal",
+      "Protects anchor",
+      "Ready-to-use setup",
+      "Safer than metal",
+      "Low stretch design",
+      "Low stretch design"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/ring/m5-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/ring/m5-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "shackle1": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Synthetic Soft Shackles",
+   "headline": "Stronger Than Steel. Safer in Use.",
+   "text": "ATR soft shackles are built from high-strength UHMWPE fiber for reliable recovery without heavy metal hardware. Lightweight, flexible, and easy to handle in any conditions. In this setup, the shackle is used with an ATR tree saver strap for secure and controlled recovery.",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle1/m2-d.jpg",
+    "alt": "ATR soft shackles attached to vehicle recovery points and connected to tree saver strap",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle1/m2-m.jpg",
+    "alt": "ATR soft shackles attached to vehicle recovery points and connected to tree saver strap",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "features",
+   "image": {
+    "src": "/img/aplus/shackle1/m3-d.jpg",
+    "alt": "ATR soft shackle attached to vehicle recovery point, showing protective sleeve, UHMWPE rope",
+    "w": 1600,
+    "h": 655
+   },
+   "items": [
+    {
+     "title": "Reinforced Protective Sleeve",
+     "text": "Abrasion-resistant cover protects the shackle from dirt, friction, and UV damage while extending service l",
+     "img": {
+      "src": "/img/aplus/shackle1/m3-f1.jpg",
+      "alt": "Reinforced Protective Sleeve",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "UHMWPE Fiber Core",
+     "text": "High-strength synthetic fiber delivers extreme load capacity with minimal stretch and significantly lower weight than steel.",
+     "img": {
+      "src": "/img/aplus/shackle1/m3-f2.jpg",
+      "alt": "UHMWPE Fiber Core",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Secure Knot Construction",
+     "text": "Precision-tied knot ensures reliable load holding and easy release after tension, even under heavy load.",
+     "img": {
+      "src": "/img/aplus/shackle1/m3-f3.jpg",
+      "alt": "Secure Knot Construction",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "headline": "Choose the Right Soft Shackle",
+   "products": [
+    {
+     "asin": "B0DWZ85WHQ",
+     "title": "Soft Shackle 66,200lbs"
+    },
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "2 Soft Shackles 66,200lbs"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles 41,200lbs"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Off-Road Recovery Kit"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "TreeSaver Strap 36,000lbs"
+    },
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap 36,000 lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "66,200 lbs",
+      "66,200 lbs",
+      "41,200 lbs",
+      "41,200 lbs (Soft Shackles)",
+      "36,000 lbs",
+      "36,000 lbs",
+      "22,200 lbs"
+     ]
+    },
+    {
+     "name": "Size",
+     "kind": "input-field",
+     "cells": [
+      "3/4” x 24”",
+      "3/4” x 24”",
+      "1/2” x 24”",
+      "Mixed (1/2”x24” Soft Shackles)",
+      "3.5\" x 8ft",
+      "3.5\" x 20ft",
+      "3″ x 20 ft"
+     ]
+    },
+    {
+     "name": "Quantity",
+     "kind": "input-field",
+     "cells": [
+      "Single",
+      "2 Pack",
+      "2 Pack",
+      "Complete kit",
+      "Single",
+      "Single",
+      "Single"
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "input-field",
+     "cells": [
+      "UHMWPE",
+      "UHMWPE",
+      "UHMWPE",
+      "UHMWPE + Polyester+ Aluminum",
+      "Polyester",
+      "Polyester",
+      "Polyester"
+     ]
+    },
+    {
+     "name": "Color",
+     "kind": "input-field",
+     "cells": [
+      "Orange / Black",
+      "Orange / Black",
+      "Black",
+      "Mixed components",
+      "Orange / Black",
+      "Orange / Black",
+      "Orange / Black"
+     ]
+    },
+    {
+     "name": "Compatible with Recovery Ring",
+     "kind": "checkbox",
+     "cells": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+     ]
+    },
+    {
+     "name": "Best Use",
+     "kind": "input-field",
+     "cells": [
+      "Heavy recovery",
+      "Heavy recovery",
+      "Light / medium recovery",
+      "Full recovery setup",
+      "Tree Protection / Anchor Point",
+      "Vehicle Towing & Recovery",
+      "Light/Medium Recovery"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "columns",
+   "headline": "Soft Shackle Setup. Step by Step",
+   "items": [
+    {
+     "title": "Insert Through Recovery Point",
+     "text": "Feed the soft shackle through the recovery point or tow hook. Make sure the line is straight with no twists.",
+     "img": {
+      "src": "/img/aplus/shackle1/m6-c1.jpg",
+      "alt": "Soft shackle being inserted through vehicle recovery point",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Attach Your Strap or Rope",
+     "text": "Connect your recovery strap or rope to the soft shackle. Ensure proper positioning before load is applied.",
+     "img": {
+      "src": "/img/aplus/shackle1/m6-c2.jpg",
+      "alt": "Recovery strap attached to soft shackle during setup",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Pass the Knot Through the Loop",
+     "text": "Pull the knot through the loop to form a secure connection. Keep everything aligned before tightening.",
+     "img": {
+      "src": "/img/aplus/shackle1/m6-c3.jpg",
+      "alt": "Knot being passed through soft shackle loop to secure connection",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Tighten and Check",
+     "text": "Pull tight and double-check the connection. The knot should sit clean and secure under tension.",
+     "img": {
+      "src": "/img/aplus/shackle1/m6-c4.jpg",
+      "alt": "Soft shackle tightened and secured on recovery point",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle1/m7-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle1/m7-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "shackle12": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Synthetic Soft Shackles",
+   "headline": "Stronger Than Steel. Safer in Use.",
+   "text": "ATR soft shackles are built from high-strength UHMWPE fiber for reliable recovery without heavy metal hardware. Lightweight, flexible, and easy to handle in any conditions.",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle12/m2-d.jpg",
+    "alt": "ATR black soft shackles",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle12/m2-m.jpg",
+    "alt": "ATR black soft shackles",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "features",
+   "image": {
+    "src": "/img/aplus/shackle12/m3-d.jpg",
+    "alt": "ATR Soft Shackles 1/2” x 24”",
+    "w": 1600,
+    "h": 655
+   },
+   "items": [
+    {
+     "title": "Reinforced Protective Sleeve",
+     "text": "Abrasion-resistant cover protects the shackle from dirt, friction, and UV damage while extending service life.",
+     "img": {
+      "src": "/img/aplus/shackle12/m3-f1.jpg",
+      "alt": "Reinforced Protective Sleeve",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "UHMWPE Fiber Core",
+     "text": "High-strength synthetic fiber delivers extreme load capacity with minimal stretch and significantly lower weight than steel.",
+     "img": {
+      "src": "/img/aplus/shackle12/m3-f2.jpg",
+      "alt": "UHMWPE Fiber Core",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Secure Knot Construction",
+     "text": "Precision-tied knot ensures reliable load holding and easy release after tension, even under heavy load.",
+     "img": {
+      "src": "/img/aplus/shackle12/m3-f3.jpg",
+      "alt": "ATR soft shackle knot and loop connection with protective sleeve in use",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "headline": "Choose the Right Soft Shackle",
+   "products": [
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles 41,200lbs"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Off-Road Recovery Kit"
+    },
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "2 Soft Shackles 66,200lbs"
+    },
+    {
+     "asin": "B0DWZ85WHQ",
+     "title": "Soft Shackle 66,200lbs"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "TreeSaver Strap 36,000lbs"
+    },
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap 36,000 lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "41,200 lbs",
+      "41,200 lbs (Soft Shackles)",
+      "66,200 lbs",
+      "66,200 lbs",
+      "36,000 lbs",
+      "36,000 lbs",
+      "22,200 lbs"
+     ]
+    },
+    {
+     "name": "Size",
+     "kind": "input-field",
+     "cells": [
+      "1/2” x 24”",
+      "Mixed (1/2”x24” Soft Shackles)",
+      "3/4” x 24”",
+      "3/4” x 24”",
+      "3.5\" x 8ft",
+      "3.5\" x 20ft",
+      "3″ x 20 ft"
+     ]
+    },
+    {
+     "name": "Quantity",
+     "kind": "input-field",
+     "cells": [
+      "2 Pack",
+      "Complete kit",
+      "2 Pack",
+      "Single",
+      "Single",
+      "Single",
+      "Single"
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "input-field",
+     "cells": [
+      "UHMWPE",
+      "UHMWPE + Polyester+ Aluminum",
+      "UHMWPE",
+      "UHMWPE",
+      "Polyester",
+      "Polyester",
+      "Polyester"
+     ]
+    },
+    {
+     "name": "Color",
+     "kind": "input-field",
+     "cells": [
+      "Black",
+      "Mixed components",
+      "Orange / Black",
+      "Orange / Black",
+      "Orange / Black",
+      "Orange / Black",
+      "Orange / Black"
+     ]
+    },
+    {
+     "name": "Compatible with Recovery Ring",
+     "kind": "checkbox",
+     "cells": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+     ]
+    },
+    {
+     "name": "Best Use",
+     "kind": "input-field",
+     "cells": [
+      "Light / medium recovery",
+      "Full recovery setup",
+      "Heavy recovery",
+      "Heavy recovery",
+      "Tree Protection / Anchor Point",
+      "Vehicle Towing & Recovery",
+      "Light/Medium Recovery"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "columns",
+   "headline": "Soft Shackle Setup. Step by Step",
+   "items": [
+    {
+     "title": "Insert Through Recovery Point",
+     "text": "Feed the soft shackle through the recovery point or tow hook. Make sure the line is straight with no twists.",
+     "img": {
+      "src": "/img/aplus/shackle12/m6-c1.jpg",
+      "alt": "Soft shackle being inserted through vehicle recovery point",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Attach Your Strap or Rope",
+     "text": "Connect your recovery strap or rope to the soft shackle. Ensure proper positioning before load is applied.",
+     "img": {
+      "src": "/img/aplus/shackle12/m6-c2.jpg",
+      "alt": "Recovery strap attached to soft shackle during setup",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Pass the Knot Through the Loop",
+     "text": "Pull the knot through the loop to form a secure connection. Keep everything aligned before tightening.",
+     "img": {
+      "src": "/img/aplus/shackle12/m6-c3.jpg",
+      "alt": "Knot being passed through soft shackle loop to secure connection",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Tighten and Check",
+     "text": "Pull tight and double-check the connection. The knot should sit clean and secure under tension.",
+     "img": {
+      "src": "/img/aplus/shackle12/m6-c4.jpg",
+      "alt": "Soft shackle tightened and secured on recovery point",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle12/m7-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle12/m7-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "shackle34": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Synthetic Soft Shackles",
+   "headline": "Stronger Than Steel. Safer in Use.",
+   "text": "ATR soft shackles are built from high-strength UHMWPE fiber for reliable recovery without heavy metal hardware. Lightweight, flexible, and easy to handle in any conditions. In this setup, the shackle is used with an ATR tree saver strap for secure and controlled recovery.",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle34/m2-d.jpg",
+    "alt": "ATR soft shackles attached to vehicle recovery points and connected to tree saver strap",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle34/m2-m.jpg",
+    "alt": "ATR soft shackles attached to vehicle recovery points and connected to tree saver strap",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "features",
+   "image": {
+    "src": "/img/aplus/shackle34/m3-d.jpg",
+    "alt": "ATR soft shackle attached to vehicle recovery point, showing protective sleeve, UHMWPE rope",
+    "w": 1600,
+    "h": 655
+   },
+   "items": [
+    {
+     "title": "Reinforced Protective Sleeve",
+     "text": "Abrasion-resistant cover protects the shackle from dirt, friction, and UV damage while extending service l",
+     "img": {
+      "src": "/img/aplus/shackle34/m3-f1.jpg",
+      "alt": "Reinforced Protective Sleeve",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "UHMWPE Fiber Core",
+     "text": "High-strength synthetic fiber delivers extreme load capacity with minimal stretch and significantly lower weight than steel.",
+     "img": {
+      "src": "/img/aplus/shackle34/m3-f2.jpg",
+      "alt": "UHMWPE Fiber Core",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Secure Knot Construction",
+     "text": "Precision-tied knot ensures reliable load holding and easy release after tension, even under heavy load.",
+     "img": {
+      "src": "/img/aplus/shackle34/m3-f3.jpg",
+      "alt": "Secure Knot Construction",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "headline": "Choose the Right Soft Shackle",
+   "products": [
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "2 Soft Shackles 66,200lbs"
+    },
+    {
+     "asin": "B0DWZ85WHQ",
+     "title": "Soft Shackle 66,200lbs"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles 41,200lbs"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Off-Road Recovery Kit"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "TreeSaver Strap 36,000lbs"
+    },
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap  36,000 lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "66,200 lbs",
+      "66,200 lbs",
+      "41,200 lbs",
+      "41,200 lbs (Soft Shackles)",
+      "36,000 lbs",
+      "36,000 lbs",
+      "22,200 lbs"
+     ]
+    },
+    {
+     "name": "Size",
+     "kind": "input-field",
+     "cells": [
+      "3/4” x 24”",
+      "3/4” x 24”",
+      "1/2” x 24”",
+      "Mixed (1/2”x24” Soft Shackles)",
+      "3.5\" x 8ft",
+      "3.5\" x 20ft",
+      "3″ x 20 ft"
+     ]
+    },
+    {
+     "name": "Quantity",
+     "kind": "input-field",
+     "cells": [
+      "2 Pack",
+      "Single",
+      "2 Pack",
+      "Complete kit",
+      "Single",
+      "Single",
+      "Single"
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "input-field",
+     "cells": [
+      "UHMWPE",
+      "UHMWPE",
+      "UHMWPE",
+      "UHMWPE + Polyester+ Aluminum",
+      "Polyester",
+      "Polyester",
+      "Polyester"
+     ]
+    },
+    {
+     "name": "Color",
+     "kind": "input-field",
+     "cells": [
+      "Orange / Black",
+      "Orange / Black",
+      "Black",
+      "Mixed components",
+      "Orange / Black",
+      "Orange / Black",
+      "Orange / Black"
+     ]
+    },
+    {
+     "name": "Compatible with Recovery Ring",
+     "kind": "checkbox",
+     "cells": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+     ]
+    },
+    {
+     "name": "Best Use",
+     "kind": "input-field",
+     "cells": [
+      "Heavy recovery",
+      "Heavy recovery",
+      "Light / medium recovery",
+      "Full recovery setup",
+      "Tree Protection / Anchor Point",
+      "Vehicle Towing & Recovery",
+      "Light/Medium Recovery"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "columns",
+   "headline": "Soft Shackle Setup. Step by Step",
+   "items": [
+    {
+     "title": "Insert Through Recovery Point",
+     "text": "Feed the soft shackle through the recovery point or tow hook. Make sure the line is straight with no twists.",
+     "img": {
+      "src": "/img/aplus/shackle34/m6-c1.jpg",
+      "alt": "Soft shackle being inserted through vehicle recovery point",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Attach Your Strap or Rope",
+     "text": "Connect your recovery strap or rope to the soft shackle. Ensure proper positioning before load is applied.",
+     "img": {
+      "src": "/img/aplus/shackle34/m6-c2.jpg",
+      "alt": "Recovery strap attached to soft shackle during setup",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Pass the Knot Through the Loop",
+     "text": "Pull the knot through the loop to form a secure connection. Keep everything aligned before tightening.",
+     "img": {
+      "src": "/img/aplus/shackle34/m6-c3.jpg",
+      "alt": "Knot being passed through soft shackle loop to secure connection",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Tighten and Check",
+     "text": "Pull tight and double-check the connection. The knot should sit clean and secure under tension.",
+     "img": {
+      "src": "/img/aplus/shackle34/m6-c4.jpg",
+      "alt": "Soft shackle tightened and secured on recovery point",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/shackle34/m7-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/shackle34/m7-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "strap36": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Built for real recovery. Not for looks.",
+   "headline": "ATR Recovery Tow Straps",
+   "text": "Designed to handle actual load in off-road conditions. Reinforced loops, heavy-duty stitching, and low-stretch polyester webbing keep control where it matters most. When recovery isn’t optional, your gear shouldn’t fail.",
+   "position": "RIGHT",
+   "desktop": {
+    "src": "/img/aplus/strap36/m2-d.jpg",
+    "alt": "Off-road truck stuck in sand using atr recovery tow strap for vehicle recovery in desert conditions",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/strap36/m2-m.jpg",
+    "alt": "Off-road truck stuck in sand using atr recovery tow strap for vehicle recovery in desert",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "features",
+   "image": {
+    "src": "/img/aplus/strap36/m3-d.jpg",
+    "alt": "atr tow strap 36000lbs",
+    "w": 1600,
+    "h": 655
+   },
+   "items": [
+    {
+     "title": "Reinforced Loops",
+     "text": "Extra stitching and reinforced design reduce wear and prevent failure at critical points.",
+     "img": {
+      "src": "/img/aplus/strap36/m3-f1.jpg",
+      "alt": "Reinforced Loop",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Wide Webbing",
+     "text": "Increased width helps distribute load evenly and improves overall durability.",
+     "img": {
+      "src": "/img/aplus/strap36/m3-f2.jpg",
+      "alt": "Wide Webbing",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Rubber Logo Patch",
+     "text": "Durable rubber patch withstands harsh conditions and helps quickly identify the strap in use or storage.",
+     "img": {
+      "src": "/img/aplus/strap36/m3-f3.jpg",
+      "alt": "Rubber Logo Patch",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "headline": "Choose the Right Recovery Strap",
+   "products": [
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap 36,000lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    },
+    {
+     "asin": "B0F56T3QTY",
+     "title": "TreeSaver Strap 36,000lbs"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Off-Road Recovery Kit"
+    },
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "Soft Shackle 66,200 lbs"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shacklesc 41,200lbs"
+    },
+    {
+     "asin": "B0G1QBJR2C",
+     "title": "Recovery Ring 66,000 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "36,000 lbs",
+      "22,200 lbs",
+      "36,000 lbs",
+      "Up to 66,000 lbs (ring)",
+      "66,200 lbs",
+      "41,200 lbs",
+      "66,000 lbs"
+     ]
+    },
+    {
+     "name": "Width",
+     "kind": "input-field",
+     "cells": [
+      "3.5”",
+      "3”",
+      "3.5”",
+      "Mixed (varies by item)",
+      "3/4”",
+      "1/2”",
+      "1.3 inch"
+     ]
+    },
+    {
+     "name": "Length",
+     "kind": "input-field",
+     "cells": [
+      "20 ft",
+      "20 ft",
+      "8 ft",
+      "Mixed (varies by item)",
+      "24”",
+      "24”",
+      "4 inch"
+     ]
+    },
+    {
+     "name": "Reinforced Loops",
+     "kind": "checkbox",
+     "cells": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "false",
+      "false",
+      "false"
+     ]
+    },
+    {
+     "name": "Primary Use",
+     "kind": "input-field",
+     "cells": [
+      "Vehicle Towing & Recovery",
+      "Light/Medium Recovery",
+      "Tree Protection / Anchor Point",
+      "Full Recovery Setup",
+      "Recovery Connection",
+      "Recovery Connection",
+      "Pulley Alternative"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "columns",
+   "headline": "From Desert Recovery to Heavy Pulls",
+   "items": [
+    {
+     "title": "Sand Recovery Setup",
+     "text": "Used in off-road recovery situations where vehicles lose traction in deep sand and loose terrain.",
+     "img": {
+      "src": "/img/aplus/strap36/m6-c1.jpg",
+      "alt": "Off-road truck recovery in deep desert sand using ATR recovery tow strap",
+      "w": 900,
+      "h": 484
+     }
+    },
+    {
+     "title": "Heavy Duty Towing",
+     "text": "Built for controlled towing applications involving trucks, trailers, and heavy loads.",
+     "img": {
+      "src": "/img/aplus/strap36/m6-c2.jpg",
+      "alt": "Heavy duty towing setup using ATR recovery tow strap between work truck and trailer",
+      "w": 900,
+      "h": 484
+     }
+    }
+   ]
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/strap36/m7-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/strap36/m7-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ],
+ "treesaver": [
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "banner",
+   "sub": "Tree Saver Setup",
+   "headline": "Built for Safe Recovery Anchoring",
+   "text": "Designed for use as a reliable anchor point. Helps distribute load evenly while protecting your gear and minimizing damage to natural surfaces.",
+   "position": "RIGHT",
+   "desktop": {
+    "src": "/img/aplus/treesaver/m2-d.jpg",
+    "alt": "ATR recovery tow strap wrapped around a tree trunk with reinforced loops and protective sleeve",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/treesaver/m2-m.jpg",
+    "alt": "ATR recovery tow strap wrapped around a tree trunk with reinforced loops and protective sleeve",
+    "w": 900,
+    "h": 675
+   }
+  },
+  {
+   "type": "features",
+   "image": {
+    "src": "/img/aplus/treesaver/m3-d.jpg",
+    "alt": "atr tow strap 36000lbs",
+    "w": 1600,
+    "h": 655
+   },
+   "items": [
+    {
+     "title": "Reinforced Loops",
+     "text": "Extra stitching and reinforced design reduce wear and prevent failure at critical points.",
+     "img": {
+      "src": "/img/aplus/treesaver/m3-f1.jpg",
+      "alt": "Reinforced Loop",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Wide Webbing",
+     "text": "Increased width helps distribute load evenly and improves overall durability.",
+     "img": {
+      "src": "/img/aplus/treesaver/m3-f2.jpg",
+      "alt": "Wide Webbing",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Rubber Logo Patch",
+     "text": "Durable rubber patch withstands harsh conditions and helps quickly identify the strap in use or storage.",
+     "img": {
+      "src": "/img/aplus/treesaver/m3-f3.jpg",
+      "alt": "Rubber Logo Patch",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "headline": "Choose the Right Recovery Strap",
+   "products": [
+    {
+     "asin": "B0F56T3QTY",
+     "title": "TreeSaver Strap 36,000lbs"
+    },
+    {
+     "asin": "B0G175WGGJ",
+     "title": "Off-Road Recovery Kit"
+    },
+    {
+     "asin": "B0F56MDS22",
+     "title": "Tow Strap 36,000 lbs"
+    },
+    {
+     "asin": "B0F55TCWWR",
+     "title": "Tow Strap 22,200 lbs"
+    },
+    {
+     "asin": "B0FRNKQZBG",
+     "title": "Soft Shackles 66,200 lbs"
+    },
+    {
+     "asin": "B0FRNK2Z4C",
+     "title": "Soft Shackles 41,200 lbs"
+    },
+    {
+     "asin": "B0G1QBJR2C",
+     "title": "Recovery Ring 66,000 lbs"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Breaking Strength",
+     "kind": "input-field",
+     "cells": [
+      "36,000 lbs",
+      "Up to 66,000 lbs (ring)",
+      "36,000 lbs",
+      "22,200 lbs",
+      "66,200 lbs",
+      "41,200 lbs",
+      "66,000 lbs"
+     ]
+    },
+    {
+     "name": "Width",
+     "kind": "input-field",
+     "cells": [
+      "3.5”",
+      "Mixed (3.5” Tree Saver Strap)",
+      "3.5”",
+      "3”",
+      "3/4”",
+      "1/2”",
+      "1.3 inch"
+     ]
+    },
+    {
+     "name": "Length",
+     "kind": "input-field",
+     "cells": [
+      "8 ft",
+      "Mixed (8 ft Tree Saver Strap)",
+      "20 ft",
+      "20 ft",
+      "24”",
+      "24”",
+      "5 inch"
+     ]
+    },
+    {
+     "name": "Reinforced Loops",
+     "kind": "checkbox",
+     "cells": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "false",
+      "false",
+      "false"
+     ]
+    },
+    {
+     "name": "Primary Use",
+     "kind": "input-field",
+     "cells": [
+      "Tree Protection / Anchor Point",
+      "Full Recovery Setup",
+      "Vehicle Towing & Recovery",
+      "Light/Medium Recovery",
+      "Recovery Connection",
+      "Recovery Connection",
+      "Pulley Alternative"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "skip",
+   "module": "PREMIUM_HERO_VIDEO"
+  },
+  {
+   "type": "columns",
+   "headline": "Different Setups for Different Recovery Situations",
+   "items": [
+    {
+     "title": "Basic Anchor Setup",
+     "text": "Tree saver wrapped around the anchor point and connected with a soft shackle. Best for straightforward pulls with minimal setup.",
+     "img": {
+      "src": "/img/aplus/treesaver/m6-c1.jpg",
+      "alt": "Tree saver strap wrapped around a tree and connected with a soft shackle",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Ring Setup",
+     "text": "Used with a recovery ring to redirect the line and control pulling direction. Helps reduce load on the winch and improve recovery angles.",
+     "img": {
+      "src": "/img/aplus/treesaver/m6-c2.jpg",
+      "alt": "Tree saver strap with soft shackle and recovery ring",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Load Distribution Setup",
+     "text": "Multiple connection points using soft shackles to distribute load across the system. Used in higher load situations for added reliability.",
+     "img": {
+      "src": "/img/aplus/treesaver/m6-c3.jpg",
+      "alt": "Tree saver strap connected with multiple soft shackles",
+      "w": 900,
+      "h": 675
+     }
+    },
+    {
+     "title": "Kinetic Recovery Setup",
+     "text": "Tree saver used as an anchor with a kinetic rope system. Designed for dynamic recoveries where controlled stretch helps free the vehicle.",
+     "img": {
+      "src": "/img/aplus/treesaver/m6-c4.jpg",
+      "alt": "Tree saver strap used with kinetic recovery rope for dynamic vehicle recovery setup",
+      "w": 900,
+      "h": 675
+     }
+    }
+   ]
+  },
+  {
+   "type": "banner",
+   "sub": "",
+   "headline": "",
+   "text": "",
+   "position": "LEFT",
+   "desktop": {
+    "src": "/img/aplus/treesaver/m7-d.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 1600,
+    "h": 655
+   },
+   "mobile": {
+    "src": "/img/aplus/treesaver/m7-m.jpg",
+    "alt": "ATR USA team in California desert",
+    "w": 900,
+    "h": 675
+   }
+  }
+ ]
+}

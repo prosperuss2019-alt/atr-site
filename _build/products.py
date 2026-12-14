@@ -8,7 +8,18 @@ Add Amazon Attribution tags later in AMAZON_TAGS (Brand Referral Bonus) — one 
 PARENT_ASIN = "B0FYN3WKV4"
 
 # Fill with Amazon Attribution query strings, e.g. "maas=...&ref_=...". Empty = plain /dp/ link.
-AMAZON_TAGS = {}
+AMAZON_TAGS = {
+    # Amazon Attribution campaign "Website atr-ca.com" (id 577217532021956117), publisher atr-ca.com, created 2026-12-14
+    "B0FRNKQZBG": "maas=maas_adg_8B8BB3C9F2BBB6A327E2D13452DE1490_afap_abs&ref_=aa_maas&tag=maas",
+    "B0DWZ85WHQ": "maas=maas_adg_93439B6AA579D140286735FD8F451B52_afap_abs&ref_=aa_maas&tag=maas",
+    "B0FRNK2Z4C": "maas=maas_adg_1C61A28F54CCAB8F9FC8B226608C6183_afap_abs&ref_=aa_maas&tag=maas",
+    "B0G175WGGJ": "maas=maas_adg_984176D2F42754583F88FB59ECF0A47A_afap_abs&ref_=aa_maas&tag=maas",
+    "B0G1QBJR2C": "maas=maas_adg_C3E74DD1BF10ABE578DE5871D8A0EA4D_afap_abs&ref_=aa_maas&tag=maas",
+    "B0F56T3QTY": "maas=maas_adg_6FC1A571C365BBC659E092CA51F79342_afap_abs&ref_=aa_maas&tag=maas",
+    "B0F56MDS22": "maas=maas_adg_098DFAC9CFBE1B6A5FB20B1B8BB0D414_afap_abs&ref_=aa_maas&tag=maas",
+}
+# Header / "Shop ATR on Amazon" buttons go to the main product with its tag (the parent ASIN has no tag).
+MAIN_ASIN = "B0FRNKQZBG"
 
 
 def amazon_url(asin):
@@ -190,3 +201,29 @@ PRODUCTS = [
         "safety": SAFETY_STRAP,
     },
 ]
+
+# Comparison table (values from our Amazon A+ comparison modules, 2026-12-14).
+COMPARE_ROWS = ["Breaking strength", "Size", "In the pack", "Material", "Best use"]
+COMPARE = {
+    "B0FRNKQZBG": ["66,200 lb", "3/4 in × 24 in", "2 shackles", "UHMWPE", "Heavy recovery"],
+    "B0DWZ85WHQ": ["66,200 lb", "3/4 in × 24 in", "1 shackle", "UHMWPE", "Heavy recovery"],
+    "B0FRNK2Z4C": ["41,200 lb", "1/2 in × 24 in", "2 shackles", "UHMWPE", "Light / medium recovery"],
+    "B0G175WGGJ": ["Up to 66,000 lb (ring)", "Tree saver + 2 shackles + ring", "Complete kit", "UHMWPE + polyester + aluminum", "Full winch rigging setup"],
+    "B0G1QBJR2C": ["66,000 lb (WLL 33,000 lb)", "Standard size", "1 ring", "Billet aluminum", "Redirect the winch line"],
+    "B0F56T3QTY": ["36,000 lb", "3.5 in × 8 ft", "1 strap", "Polyester", "Tree protection / anchor point"],
+    "B0F56MDS22": ["36,000 lb", "3.5 in × 20 ft", "1 strap", "Polyester", "Towing & straight-line recovery"],
+}
+
+# Star rating and number of ratings as Amazon shows them (Seller Central → Voice of the Customer, 2026-12-14).
+# Counts are shared inside an Amazon variation family. Shown on the page only — NOT in schema.org markup
+# (Google does not allow ratings collected on other sites in review snippets).
+RATINGS_DATE = "2026-12-14"
+RATINGS = {
+    "B0FRNKQZBG": (4.8, 47),
+    "B0DWZ85WHQ": (4.8, 47),
+    "B0FRNK2Z4C": (4.8, 47),
+    "B0G175WGGJ": (4.7, 14),
+    "B0G1QBJR2C": (4.9, 22),
+    "B0F56T3QTY": (4.8, 76),
+    "B0F56MDS22": (4.8, 76),
+}

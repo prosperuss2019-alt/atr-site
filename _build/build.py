@@ -11,7 +11,58 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
-from products import PRODUCTS, PARENT_ASIN, ORIGIN, amazon_url  # noqa: E402
+from products import PRODUCTS, ORIGIN, amazon_url, MAIN_ASIN, COMPARE, COMPARE_ROWS, RATINGS, RATINGS_DATE  # noqa: E402
+import csv  # noqa: E402
+import glob  # noqa: E402
+
+PARENT_ASIN = MAIN_ASIN  # header / CTA buttons: main product with its Attribution tag
+
+# ---- Prices: latest SP-API price snapshot from the private Amazon project ----
+PRICE_GLOB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "Amazon", "data", "raw", "*", "listing-prices_*.csv")
+PRICES, PRICE_DATE = {}, None
+_files = sorted(glob.glob(PRICE_GLOB))
+if _files:
+    PRICE_DATE = os.path.basename(_files[-1])[len("listing-prices_"):-4]
+    with open(_files[-1], encoding="utf-8") as _f:
+        for _row in csv.DictReader(line for line in _f if not line.startswith("#")):
+            try:
+                PRICES[_row["asin"]] = float(_row["listing_price"])
+            except (KeyError, ValueError):
+                pass
+
+
+def price_date_text():
+    if not PRICE_DATE:
+        return ""
+    d = date.fromisoformat(PRICE_DATE)
+    return d.strftime("%b %-d, %Y")
+
+
+def stars_html(asin, link=False, compact=False):
+    if asin not in RATINGS:
+        return ""
+    r, n = RATINGS[asin]
+    pct = round(r / 5 * 100)
+    label = f"{r} out of 5 stars, {n} ratings on Amazon"
+    inner = (f'<span class="stars" style="--pct:{pct}%" aria-hidden="true">★★★★★</span>'
+             f'<span class="rating-num">{r}</span><span class="rating-count">({n}{"" if compact else " ratings on Amazon"})</span>')
+    if link:
+        return (f'<a class="rating" href="{e(amazon_url(asin))}#customerReviews" target="_blank" rel="noopener sponsored" '
+                f'aria-label="{e(label)} — read reviews on Amazon">{inner}</a>')
+    return f'<div class="rating" role="img" aria-label="{e(label)}">{inner}</div>'
+
+
+def price_html(asin, size=""):
+    if asin not in PRICES:
+        return ""
+    return (f'<div class="price {size}"><strong>${PRICES[asin]:.2f}</strong>'
+            f'<span>on Amazon · {e(price_date_text())}</span></div>')
+
+
+# ---- A+ content (from Amazon A+, see _build/aplus_extract.py) ----
+APLUS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "aplus.json")
+APLUS = json.load(open(APLUS_PATH, encoding="utf-8")) if os.path.exists(APLUS_PATH) else {}
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://atr-ca.com"
@@ -168,14 +219,91 @@ def card(p):
   </a>
   <div class="card-body">
     <h3><a href="/products/{p["slug"]}/">ATR {e(p["name"])}</a></h3>
+    {stars_html(p["asin"], compact=True)}
     <p>{e(p["short"])}</p>
     <ul class="chips">{chips}</ul>
+    {price_html(p["asin"])}
     <div class="card-actions">
       {amz_btn(p["asin"], "Buy on Amazon", "btn btn-amazon btn-sm")}
       <a class="btn btn-ghost btn-sm" href="/products/{p["slug"]}/">Details</a>
     </div>
   </div>
 </article>"""
+
+
+def compare_html(highlight=None, title="Compare ATR gear", eyebrow="Side by side"):
+    cols = [p for p in PRODUCTS if p["asin"] in COMPARE]
+
+    def td(p, inner):
+        cls = ' class="hl"' if p["asin"] == highlight else ""
+        return f"<td{cls}>{inner}</td>"
+
+    head_cells = ""
+    for p in cols:
+        cls = ' class="hl"' if p["asin"] == highlight else ""
+        head_cells += (f'<th scope="col"{cls}><a href="/products/{p["slug"]}/">'
+                       f'<img src="/img/p/{p["img"]}-1-s.jpg" alt="" width="120" height="120" loading="lazy">'
+                       f'<span>ATR {e(p["name"])}</span></a></th>')
+    rows = ""
+    if PRICES:
+        rows += '<tr><th scope="row">Price on Amazon</th>'
+        for p in cols:
+            rows += td(p, f"<strong>${PRICES[p['asin']]:.2f}</strong>" if p["asin"] in PRICES else "—")
+        rows += "</tr>"
+    rows += '<tr><th scope="row">Amazon rating</th>' + "".join(
+        td(p, f"★ {RATINGS[p['asin']][0]} ({RATINGS[p['asin']][1]})" if p["asin"] in RATINGS else "—") for p in cols) + "</tr>"
+    for i, name in enumerate(COMPARE_ROWS):
+        rows += f'<tr><th scope="row">{e(name)}</th>' + "".join(td(p, e(COMPARE[p["asin"]][i])) for p in cols) + "</tr>"
+    rows += '<tr><th scope="row">Works with recovery ring</th>' + "".join(td(p, "✓") for p in cols) + "</tr>"
+    rows += '<tr><th scope="row"></th>' + "".join(td(p, amz_btn(p["asin"], "Buy", "btn btn-amazon btn-sm")) for p in cols) + "</tr>"
+    note = ""
+    if PRICES:
+        note = f'<p class="muted small">Prices as shown on Amazon on {e(price_date_text())}. Check Amazon for the current price.</p>'
+    return f"""<section class="band" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">{e(eyebrow)}</span><h2 id="cmp-title">{e(title)}</h2></div>
+    <p class="muted">Breaking strength, size and best use for every ATR product. Scroll sideways on a phone.</p></div>
+    <div class="table-scroll"><table class="compare compare-wide"><thead><tr><th scope="col"></th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>
+    {note}
+  </div>
+</section>"""
+
+
+def _img(i, cls=""):
+    if not i:
+        return ""
+    c = f' class="{cls}"' if cls else ""
+    return f'<img src="{i["src"]}" alt="{e(i["alt"])}" width="{i["w"]}" height="{i["h"]}" loading="lazy"{c}>'
+
+
+def aplus_html(p):
+    parts = []
+    for m in APLUS.get(p["img"], []):
+        t = m["type"]
+        if t == "banner" and m.get("desktop"):
+            text = ""
+            if m.get("headline") or m.get("text"):
+                text = (f'<div class="ap-banner-text"><span class="eyebrow">{e(m.get("sub", ""))}</span>'
+                        f'<h2>{e(m.get("headline", ""))}</h2><p>{e(m.get("text", ""))}</p></div>')
+            mob = m.get("mobile")
+            source = f'<source media="(max-width: 700px)" srcset="{mob["src"]}">' if mob else ""
+            pic = f"<picture>{source}{_img(m['desktop'])}</picture>"
+            cls = "ap-banner has-text" if text else "ap-banner"
+            parts.append(f'<section class="{cls}">{pic}{text}</section>')
+        elif t == "features":
+            items = "".join(
+                f'<div class="ap-card">{_img(it.get("img"))}<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p></div>'
+                for it in m["items"])
+            parts.append(f'<section class="ap-section"><div class="wrap">{_img(m.get("image"), "ap-wide")}'
+                         f'<div class="ap-grid">{items}</div></div></section>')
+        elif t == "columns":
+            items = "".join(
+                f'<div class="ap-card"><span class="ap-step">{n}</span>{_img(it.get("img"))}'
+                f'<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p></div>'
+                for n, it in enumerate(m["items"], 1))
+            parts.append(f'<section class="ap-section"><div class="wrap"><h2>{e(m["headline"])}</h2>'
+                         f'<div class="ap-grid ap-grid-{len(m["items"])}">{items}</div></div></section>')
+    return "\n".join(parts)
 
 
 def relativize(path, content):
@@ -332,6 +460,8 @@ def build_home():
   </div>
 </section>
 
+{compare_html()}
+
 <section aria-labelledby="compare-title">
   <div class="wrap">
     <div class="section-head">
@@ -460,15 +590,20 @@ def build_product(p):
     <div class="product-info">
       <span class="eyebrow">{e(p["category"])}</span>
       <h1>ATR {e(p["name"])}</h1>
+      {stars_html(p["asin"], link=True)}
       <p class="lead">{e(p["short"])}</p>
       <table class="specs"><tbody>{specs}</tbody></table>
       <div class="buy-box">
-        {amz_btn(p["asin"], "Check price on Amazon")}
-        <small>Sold and shipped through Amazon. Current price, delivery date and reviews are on the Amazon page.</small>
+        {price_html(p["asin"], "big")}
+        {amz_btn(p["asin"], "Buy on Amazon")}
+        <small>Sold and shipped through Amazon. The price shown was checked on {e(price_date_text())}; the current price, delivery date and reviews are on the Amazon page.</small>
       </div>
     </div>
   </div>
-  <div class="prose" style="padding-bottom:40px">
+</div>
+{aplus_html(p)}
+<div class="wrap">
+  <div class="prose" style="padding:40px 0">
     <h2>About this item</h2>
     {body}
     <p class="muted">{e(ORIGIN)}</p>
@@ -507,7 +642,7 @@ def build_about():
     )
     inner = f"""
 <p class="lead">ATR is an off-road recovery brand from California. The idea was born in 2019, and the company behind it — Prosperuss LLC — has been registered in California since 2020.</p>
-<img src="/img/brand/mountains.jpg" alt="ATR moose logo over a mountain landscape" width="1400" height="955" style="border-radius:16px;margin:10px 0 30px" loading="lazy">
+<img src="/img/aplus/brand/m1-d.jpg" alt="ATR off-road accessories — desert trail in California" width="1464" height="625" style="border-radius:16px;margin:10px 0 30px" loading="lazy">
 <h2>Why we started</h2>
 <p>Anyone who has spent a day digging a truck out of sand knows the feeling: you need gear you can trust, and you need to know what it is actually rated for. Too many recovery products hide behind vague words like “heavy duty”. We print breaking strength in pounds, state the working load limit where it applies, and put safety notes on every product.</p>
 <h2>How we make it</h2>
@@ -516,6 +651,7 @@ def build_about():
   <li><strong>Inspected in California.</strong> Our products are manufactured overseas. Every batch is checked here before it goes to Amazon.</li>
   <li><strong>Field-tested.</strong> The gear rides in our own trucks and is used on desert trails in the Mojave.</li>
 </ul>
+<img src="/img/aplus/shackle34/m7-d.jpg" alt="The ATR team with their trucks in the California desert" width="1464" height="600" style="border-radius:16px;margin:20px 0 30px" loading="lazy">
 <h2>Why Amazon</h2>
 <p>We sell through Amazon so you get fast delivery, easy returns and real customer reviews in one place. Every “Buy on Amazon” button on this site takes you straight to the product.</p>
 <h2>Contact</h2>
