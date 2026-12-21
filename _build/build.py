@@ -773,6 +773,33 @@ def build_meta():
         os.remove(os.path.join(ROOT, "CNAME"))
 
 
+# Old Wix addresses (Google, ads, bookmarks) -> pages of this site. GitHub Pages serves /x from x.html.
+OLD_URLS = {
+    "about-us": "/about/",
+    "privacy-policy": "/privacy/",
+    "category/all-products": "/#shop",
+    "product-page/atr-off-road-recovery-kit-36-000-lb": "/products/off-road-recovery-kit/",
+    "product-page/atr-recovery-ring-66-000-lb": "/products/recovery-ring/",
+    "product-page/atr-recovery-tow-strap-22-200-lb": "/products/recovery-tow-strap-20-ft/",
+    "product-page/atr-recovery-tow-strap-36-000-lb": "/products/recovery-tow-strap-20-ft/",
+    "product-page/atr-soft-shackle-66-200-lb-orange": "/products/soft-shackle-3-4-in-single/",
+    "product-page/atr-soft-shackles-2-pack-41-200-lb-black": "/products/soft-shackles-1-2-in-2-pack/",
+    "product-page/atr-soft-shackles-2-pack-66-200-lb-orange": "/products/soft-shackles-3-4-in-2-pack/",
+    "product-page/atr-tree-saver-strap-36-000-lb": "/products/tree-saver-strap/",
+}
+
+
+def build_redirects():
+    for old, new in OLD_URLS.items():
+        rel = "../" * old.count("/") + new.lstrip("/")
+        write(old + ".html", f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ATR</title>
+<link rel="canonical" href="{SITE}{new.split("#")[0]}">
+<meta http-equiv="refresh" content="0; url={rel}">
+</head><body><p>This page has moved: <a href="{rel}">continue to ATR</a>.</p></body></html>
+''')
+
+
 if __name__ == "__main__":
     build_home()
     for p in PRODUCTS:
@@ -782,6 +809,7 @@ if __name__ == "__main__":
     build_privacy()
     build_404()
     build_meta()
+    build_redirects()
     print(
         "built",
         len(PRODUCTS),
