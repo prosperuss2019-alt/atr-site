@@ -30,6 +30,7 @@
     var thumbs = document.querySelectorAll('.thumbs button');
     thumbs.forEach(function (t) {
       t.addEventListener('click', function () {
+        main.removeAttribute('srcset');
         main.src = t.getAttribute('data-src');
         thumbs.forEach(function (x) { x.setAttribute('aria-current', x === t ? 'true' : 'false'); });
       });

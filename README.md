@@ -5,7 +5,7 @@
 ## Как обновить
 
 1. Товары, тексты, ASIN — в `_build/products.py`. Страницы — в `_build/build.py`.
-2. Собрать: `ATR_CONTACT_EMAIL=<почта для сайта> python3 _build/build.py` (без переменной почта на сайте не показывается).
+2. Собрать и проверить: `ATR_CUSTOM_DOMAIN=1 python3 _build/build.py && python3 _build/check.py` (без `ATR_CUSTOM_DOMAIN=1` удалится файл `CNAME` и домен отключится). Проверка должна показать `0 problems`.
 3. Посмотреть: `python3 -m http.server 8765` в этой папке → http://localhost:8765
 
 ## Метки Amazon Attribution
