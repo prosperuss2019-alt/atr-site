@@ -126,6 +126,7 @@ def head(
 <meta property="og:image" content="{SITE}{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1113">
+<meta name="msvalidate.01" content="FBFB2C76E964F2FAFBCBC0F5C20F2E34">
 <link rel="icon" type="image/png" href="/img/brand/moose.png">
 <link rel="apple-touch-icon" href="/img/brand/moose.png">
 <link rel="stylesheet" href="{asset("/assets/site.css")}">
@@ -582,6 +583,13 @@ def build_product(p):
         "category": p["category"],
         "manufacturer": {"@type": "Organization", "name": "Prosperuss LLC"},
     }
+    if p["asin"] in PRICES:  # Google needs a price here; same figure as shown on the page
+        product_ld["offers"] = {
+            "@type": "Offer",
+            "price": f"{PRICES[p['asin']]:.2f}",
+            "priceCurrency": "USD",
+            "url": SITE + path,
+        }
     crumbs_ld = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
