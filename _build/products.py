@@ -52,6 +52,7 @@ PRODUCTS = [
         "short": "Two orange UHMWPE soft shackles with protective sleeves — our go-to connection for winching and recovery.",
         "img": "shackle34",
         "photos": [1, 2, 4, 6],
+        "clean_photos": [1],
         "chips": ["66,200 lb breaking strength", "3/4 in × 24 in", "2-pack"],
         "specs": [
             ("Breaking strength", "66,200 lb each"),
@@ -77,6 +78,7 @@ PRODUCTS = [
         "short": "A lighter black 2-pack for UTVs, ATVs and mid-size rigs — same sleeve protection, easy to stash.",
         "img": "shackle12",
         "photos": [1, 2, 4, 5],
+        "clean_photos": [1],
         "chips": ["41,200 lb breaking strength", "1/2 in × 24 in", "2-pack"],
         "specs": [
             ("Breaking strength", "41,200 lb each"),
@@ -101,6 +103,7 @@ PRODUCTS = [
         "short": "One heavy-duty orange shackle with sleeve — add a spare to the kit you already carry.",
         "img": "shackle1",
         "photos": [1, 2, 6],
+        "clean_photos": [1],
         "chips": ["66,200 lb breaking strength", "3/4 in × 24 in", "1 shackle"],
         "specs": [
             ("Breaking strength", "66,200 lb"),
@@ -126,6 +129,7 @@ PRODUCTS = [
         "short": "A winch rigging set in one order, with no heavy steel hardware: anchor strap, connections and a pulley-style aluminum ring.",
         "img": "kit",
         "photos": [1, 4, 5],
+        "clean_photos": [1],
         "chips": ["4-piece kit", "Tree saver 36,000 lb", "Ring 66,000 lb"],
         "specs": [
             ("Tree saver", "3.5 in × 8 ft, 36,000 lb breaking strength, WLL 12,000 lb"),
@@ -148,6 +152,7 @@ PRODUCTS = [
         "short": "A compact aluminum alternative to a steel snatch block — double your pull or change direction.",
         "img": "ring",
         "photos": [1, 2, 3, 4, 5, 6],
+        "clean_photos": [1],
         "chips": ["66,000 lb breaking strength", "WLL 33,000 lb", "Aluminum"],
         "specs": [
             ("Breaking strength", "66,000 lb"),
@@ -169,6 +174,7 @@ PRODUCTS = [
         "short": "Wide anchor strap that protects the tree and spreads the load when you winch.",
         "img": "treesaver",
         "photos": [1, 10, 11, 5, 6],
+        "clean_photos": [1, 10, 11],
         "chips": ["36,000 lb breaking strength", "3.5 in × 8 ft", "Storage bag"],
         "specs": [
             ("Breaking strength", "36,000 lb"),
@@ -192,6 +198,7 @@ PRODUCTS = [
         "short": "Heavy-duty polyester tow strap with reinforced loops and an ATR storage bag.",
         "img": "strap36",
         "photos": [1, 10, 5, 6, 7, 11],
+        "clean_photos": [1, 10, 11],
         "chips": ["36,000 lb breaking strength", "3.5 in × 20 ft", "Storage bag"],
         "specs": [
             ("Breaking strength", "36,000 lb"),
@@ -219,6 +226,17 @@ COMPARE = {
     "B0G1QBJR2C": ["66,000 lb", "33,000 lb", "1 lb, for rope up to 5/8 in", "1 ring", "Billet aluminum", "Redirect the winch line"],
     "B0F56T3QTY": ["36,000 lb", "12,000 lb", "3.5 in × 8 ft", "1 strap", "Polyester", "Tree protection / anchor point"],
     "B0F56MDS22": ["36,000 lb", "12,000 lb", "3.5 in × 20 ft", "1 strap", "Polyester", "Towing & straight-line recovery"],
+}
+
+# UPC codes of our products (Amazon SP-API Catalog, Dec 24, 2026). For Google's product data.
+GTIN = {
+    "B0FRNKQZBG": "199284917439",
+    "B0DWZ85WHQ": "198715506518",
+    "B0FRNK2Z4C": "199284516373",
+    "B0G175WGGJ": "199874640136",
+    "B0G1QBJR2C": "199874111360",
+    "B0F56T3QTY": "198715460773",
+    "B0F56MDS22": "198715749403",
 }
 
 # Star rating and number of ratings as Amazon shows them (Seller Central → Voice of the Customer, 2026-12-14).

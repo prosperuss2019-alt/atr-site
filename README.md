@@ -16,6 +16,8 @@
 
 `img/p/<товар>-N.jpg` (1200 px) и `-s.jpg` (480 px) — из копии старого сайта Wix (`Amazon/.business/assets/wix-site-backup-2026-12-14`).
 
+После новых фото: `python3 _build/make_images.py` — делает лёгкие копии `.webp`, их сайт и показывает (нужен Pillow).
+
 ## Хостинг
 
 GitHub Pages (бесплатно). Домен atr-ca.com — в Squarespace; файл `CNAME` уже лежит в корне.

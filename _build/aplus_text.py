@@ -27,9 +27,28 @@ BANNERS = {
 DROP_CARDS = {"Kinetic Recovery Setup", "Load Distribution Setup"}  # contradict the safety text
 RING_PHOTO = {"src": "/img/aplus/treesaver/m6-c2.jpg", "alt": "Recovery ring held by a black soft shackle on a tree saver strap, red winch rope in the groove", "w": 900, "h": 675}
 TEAM_ALT = "Off-road drivers in ATR shirts with their trucks in the California desert"
+ALTS = {  # Amazon descriptions that did not match the photo
+    "treesaver/m2-d": "Orange ATR tree saver strap wrapped around a tree trunk",
+    "treesaver/m3-d": "Orange ATR tree saver strap with black sleeves on the loops and a yellow ATR patch",
+    "strap36/m2-d": "Orange ATR tow strap connected to the rear tow hook of an SUV with a soft shackle",
+    "strap36/m3-d": "Orange ATR tow strap with black sleeves on the loops and a yellow ATR patch",
+    "strap36/m6-c1": "ATR tow strap attached to a black pickup stuck in desert sand",
+    "strap36/m6-c2": "White box truck connected to another truck with an orange ATR tow strap",
+}
+
+
+def fix_alts(node):
+    if isinstance(node, dict):
+        if "src" in node:
+            node["alt"] = ALTS.get(node["src"][len("/img/aplus/"):-len(".jpg")], node["alt"])
+        node = list(node.values())
+    if isinstance(node, list):
+        for x in node:
+            fix_alts(x)
 
 
 def clean(aplus):
+    fix_alts(aplus)
     for key, modules in aplus.items():
         photo = next((m["image"] for m in modules if m["type"] == "features" and m.get("image")), None)
         for m in modules:

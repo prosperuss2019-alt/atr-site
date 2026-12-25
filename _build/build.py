@@ -3,6 +3,7 @@ Run: ATR_CUSTOM_DOMAIN=1 python3 _build/build.py && python3 _build/check.py
 ATR_CUSTOM_DOMAIN=1 keeps the CNAME file: without it the domain atr-ca.com is disconnected.
 """
 
+import hashlib
 import html
 import json
 import re
@@ -12,7 +13,7 @@ import zlib
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
-from products import PRODUCTS, ORIGIN, amazon_url, MAIN_ASIN, COMPARE, COMPARE_ROWS, RATINGS, RATINGS_DATE, QA, WITH_RING  # noqa: E402
+from products import PRODUCTS, ORIGIN, amazon_url, MAIN_ASIN, COMPARE, COMPARE_ROWS, GTIN, RATINGS, RATINGS_DATE, QA, WITH_RING  # noqa: E402
 import aplus_text  # noqa: E402
 import csv  # noqa: E402
 import glob  # noqa: E402
@@ -76,11 +77,25 @@ APLUS = aplus_text.clean(APLUS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://atr-ca.com"
-EMAIL = os.environ.get("ATR_CONTACT_EMAIL", "").strip()  # the owner sets it when building; empty = no email on the site
+
+
+def published_email():
+    """Address the owner already put on the site, so a rebuild without the variable does not drop it."""
+    try:
+        with open(os.path.join(ROOT, "contact", "index.html"), encoding="utf-8") as f:
+            m = re.search(r'href="mailto:([^"?]+)"', f.read())
+        return html.unescape(m[1]) if m else ""
+    except FileNotFoundError:
+        return ""
+
+
+# The owner sets ATR_CONTACT_EMAIL to change the address; ATR_CONTACT_EMAIL= (empty) removes it from the site.
+EMAIL = os.environ.get("ATR_CONTACT_EMAIL", published_email()).strip()
 PHONE = os.environ.get("ATR_CONTACT_PHONE", "").strip()
 ADDRESS = os.environ.get("ATR_CONTACT_ADDRESS", "").strip() or "Irvine, California, USA"
 TODAY = date.today().isoformat()
 POLICY_DATE = "December 21, 2026"  # change by hand when the text of a policy changes
+GUIDE_DATE = "2026-12-22"  # change by hand when the text of the guide changes; shown on the page
 e = html.escape
 
 
@@ -127,8 +142,8 @@ def head(
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1113">
 <meta name="msvalidate.01" content="FBFB2C76E964F2FAFBCBC0F5C20F2E34">
-<link rel="icon" type="image/png" href="/img/brand/moose.png">
-<link rel="apple-touch-icon" href="/img/brand/moose.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/brand/favicon.png">
+<link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="{asset("/assets/site.css")}">
 {ld}</head>
 <body>
@@ -143,7 +158,7 @@ def header(active=""):
 
     return f"""<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="ATR home"><img src="/img/brand/logo-sm.png" alt="ATR" width="128" height="44"></a>
+    <a class="brand" href="/" aria-label="ATR home"><img src="{asset("/img/brand/logo-sm.png")}" alt="ATR" width="128" height="44"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       {nav("/shop/", "Shop", "shop")}
@@ -170,11 +185,11 @@ def footer():
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/img/brand/logo-sm.png" alt="ATR" width="128" height="44">
+        <img src="{asset("/img/brand/logo-sm.png")}" alt="ATR" width="128" height="44">
         <p>Off-road recovery gear with honest ratings. Born in California, est. 2019.</p>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h2>Shop</h2>
         <ul>
           <li><a href="/products/soft-shackles-3-4-in-2-pack/">Soft shackles</a></li>
           <li><a href="/products/off-road-recovery-kit/">Recovery kit</a></li>
@@ -184,7 +199,7 @@ def footer():
         </ul>
       </div>
       <div>
-        <h4>Learn</h4>
+        <h2>Learn</h2>
         <ul>
           <li><a href="/guides/off-road-recovery-kit-checklist/">Recovery kit checklist</a></li>
           <li><a href="/#faq">FAQ</a></li>
@@ -194,7 +209,7 @@ def footer():
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           {contact}
           <li>Prosperuss LLC<br>{e(ADDRESS)}</li>
@@ -287,8 +302,9 @@ def compare_html(highlight=None, title="Compare ATR gear", eyebrow="Side by side
     return f"""<section class="band" aria-labelledby="cmp-title">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">{e(eyebrow)}</span><h2 id="cmp-title">{e(title)}</h2></div>
-    <p class="muted">Breaking strength, size and best use for every ATR product. Scroll sideways on a phone.</p></div>
-    <div class="table-scroll"><table class="compare compare-wide"><thead><tr><th scope="col"></th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="muted">Breaking strength, size and best use for every ATR product.</p></div>
+    <p class="table-hint">Swipe the table sideways to see all products →</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cmp-title"><table class="compare compare-wide"><thead><tr><th scope="col"></th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>
     {note}
   </div>
 </section>"""
@@ -349,10 +365,38 @@ def relativize(path, content):
     return re.sub(r'\b(href|src|data-src)="/(?!/)([^"]*)', fix, content)
 
 
+def one_address_per_photo(node, seen):
+    """Amazon gives every product its own copy of shared photos; link all products to one copy."""
+    if isinstance(node, dict):
+        if "src" in node:
+            file = os.path.join(ROOT, node["src"].lstrip("/"))
+            if os.path.exists(file):  # a few Amazon photos were not downloaded and are not used
+                with open(file, "rb") as f:
+                    node["src"] = seen.setdefault(hashlib.md5(f.read()).hexdigest(), node["src"])
+        node = list(node.values())
+    if isinstance(node, list):
+        for x in node:
+            one_address_per_photo(x, seen)
+
+
+one_address_per_photo(APLUS, {})
+
 RAW = {}  # path -> HTML before links are made relative; reused for the old Wix addresses
 
 
+def light_photos(content):
+    """Use the .webp copy of a photo when there is one. og:image stays .jpg: some networks do not show webp."""
+    def fix(m):
+        return m[1] + ".webp" if os.path.exists(os.path.join(ROOT, m[1].lstrip("/") + ".webp")) else m[0]
+
+    return "\n".join(
+        line if 'property="og:image"' in line else re.sub(r"(/img/(?:p|brand|aplus/\w+)/[\w-]+)\.jpg", fix, line)
+        for line in content.split("\n"))
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = light_photos(content)
     RAW[path.lstrip("/")] = content
     content = relativize(path.lstrip("/"), content)
     full = os.path.join(ROOT, path.lstrip("/"))
@@ -424,11 +468,12 @@ def build_home():
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "ATR Off-Road Recovery Gear",
-        "url": SITE,
+        "alternateName": ["ATR", "atr-ca.com"],
+        "url": SITE + "/",
     }
 
     out = head(
-        "ATR Off-Road Recovery Gear — Soft Shackles, Tree Savers, Tow Straps & Recovery Rings",
+        "ATR Off-Road Recovery Gear — Soft Shackles, Straps & Rings",
         "ATR makes off-road recovery gear with honest ratings: UHMWPE soft shackles up to 66,200 lb, tree saver and tow straps, aluminum recovery ring and a complete recovery kit. Inspected in California, sold on Amazon.",
         "/",
         jsonld=[org_ld(), web_ld, faq_ld],
@@ -474,7 +519,7 @@ def build_home():
 
 <section class="band" aria-labelledby="kit-title">
   <div class="wrap feature">
-    <div class="feature-media"><img src="/img/p/kit-1.jpg" alt="ATR recovery kit: orange tree saver strap, two black soft shackles and a black aluminum recovery ring" width="1200" height="1185" loading="lazy"></div>
+    <div class="feature-media"><img src="/img/p/kit-1.jpg" srcset="/img/p/kit-1-m.jpg 800w, /img/p/kit-1.jpg 1200w" sizes="(max-width: 900px) 88vw, 560px" alt="ATR recovery kit: orange tree saver strap, two black soft shackles and a black aluminum recovery ring" width="1200" height="1185" loading="lazy"></div>
     <div>
       <span class="eyebrow">Best place to start</span>
       <h2 id="kit-title">The complete winch rigging kit</h2>
@@ -577,19 +622,24 @@ def build_product(p):
         "name": f"ATR {p['name']}",
         "brand": {"@type": "Brand", "name": "ATR"},
         "description": " ".join(p["body"]),
-        "image": [SITE + i for i in imgs[:4]],
+        "image": [f"{SITE}/img/p/{p['img']}-{i}.jpg" for i in p["clean_photos"]],  # no photos with text on them
         "sku": p["asin"],
+        "gtin12": GTIN[p["asin"]],
         "url": SITE + path,
         "category": p["category"],
         "manufacturer": {"@type": "Organization", "name": "Prosperuss LLC"},
     }
-    if p["asin"] in PRICES:  # Google needs a price here; same figure as shown on the page
-        product_ld["offers"] = {
-            "@type": "Offer",
-            "price": f"{PRICES[p['asin']]:.2f}",
-            "priceCurrency": "USD",
-            "url": SITE + path,
-        }
+    # Google needs a price here; same figure as shown on the page. AggregateOffer, not Offer: with Offer
+    # Google may treat us as the shop and ask for our own shipping and return terms, but Amazon handles both.
+    price = f"{PRICES[p['asin']]:.2f}"  # no price = stop the build: without it Google rejects the product
+    product_ld["offers"] = {
+        "@type": "AggregateOffer",
+        "lowPrice": price,
+        "highPrice": price,
+        "priceCurrency": "USD",
+        "offerCount": 1,
+        "url": SITE + path,
+    }
     crumbs_ld = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -623,7 +673,7 @@ def build_product(p):
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / {e(p["category"])} / <span aria-current="page">{e(p["name"])}</span></nav>
   <div class="product">
     <div>
-      <div class="gallery-main"><img id="main-photo" src="{imgs[0]}" srcset="{imgs[0][:-4]}-m.jpg 800w, {imgs[0]} 1200w" sizes="(max-width: 860px) 92vw, 560px" fetchpriority="high" alt="ATR {e(p["name"])}" width="1200" height="1200"></div>
+      <div class="gallery-main"><img id="main-photo" src="{imgs[0]}" srcset="{imgs[0][:-4]}-m.jpg 800w, {imgs[0]} 1200w" sizes="(max-width: 700px) 92vw, (max-width: 1200px) 48vw, 560px" fetchpriority="high" alt="ATR {e(p["name"])}" width="1200" height="1200"></div>
       <div class="thumbs" role="group" aria-label="Product photos">{thumbs}</div>
     </div>
     <div class="product-info">
@@ -712,7 +762,7 @@ def build_about():
 
 
 def build_guide():
-    inner = """
+    inner = f'<p class="muted">Last updated: {date.fromisoformat(GUIDE_DATE).strftime("%B %-d, %Y")}</p>' + """
 <p class="lead">A good recovery kit is not a pile of heavy hardware. It is a few pieces, rated to work together, that you actually know how to use. Here is what we carry and why.</p>
 <h2>1. Know your numbers first</h2>
 <p>Every piece of recovery gear has a <strong>breaking strength (BS)</strong> — the most a new item is rated to hold before it fails. Many also have a <strong>working load limit (WLL)</strong>, which is the load you should stay under in normal use. A system is only as strong as its weakest part, so check the rating of your winch, rope, recovery points and every connector in between.</p>
@@ -742,14 +792,14 @@ def build_guide():
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Off-Road Recovery Kit Checklist: What to Carry and Why",
-        "author": {"@type": "Organization", "name": "ATR"},
+        "author": {"@type": "Organization", "name": "ATR", "url": SITE + "/about/"},
         "publisher": {
             "@type": "Organization",
             "name": "ATR",
             "logo": {"@type": "ImageObject", "url": f"{SITE}/img/brand/logo.png"},
         },
-        "datePublished": "2026-12-14",
-        "dateModified": TODAY,
+        "datePublished": "2026-12-14T09:00:00-08:00",
+        "dateModified": GUIDE_DATE + "T09:00:00-08:00",
         "image": f"{SITE}/img/p/kit-1.jpg",
         "mainEntityOfPage": f"{SITE}/guides/off-road-recovery-kit-checklist/",
     }
@@ -993,6 +1043,25 @@ def build_404():
     write("404.html", out)
 
 
+LASTMOD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+
+
+def lastmod(url):
+    """Date when the page itself changed: header, footer, style and the "checked on" dates do not count."""
+    page = RAW[url.lstrip("/") + "index.html"]
+    page = re.search(r"(?s)<title>.*?</title>", page)[0] + "".join(re.findall(r"(?s)<script type=.application/ld.*?</script>", page)) \
+        + page.split('<main id="main">')[1].split("<footer")[0]
+    if price_date_text():
+        page = page.replace(price_date_text(), "")
+    mark = hashlib.md5(page.encode()).hexdigest()
+    if LASTMOD.get(url, {}).get("mark") != mark:
+        LASTMOD[url] = {"mark": mark, "date": TODAY}
+    return LASTMOD[url]["date"]
+
+
+LASTMOD = json.load(open(LASTMOD_PATH, encoding="utf-8")) if os.path.exists(LASTMOD_PATH) else {}
+
+
 def build_meta():
     urls = ["/", "/about/", "/guides/off-road-recovery-kit-checklist/", "/privacy/",
             "/shipping-returns/", "/terms/", "/accessibility/", "/gallery/", "/contact/",
@@ -1001,10 +1070,12 @@ def build_meta():
     ]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(
-        f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n" for u in urls
     )
     sm += "</urlset>\n"
     write("sitemap.xml", sm)
+    with open(LASTMOD_PATH, "w", encoding="utf-8") as f:
+        json.dump(LASTMOD, f, indent=1)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     # CNAME is added only when atr-ca.com DNS points to GitHub Pages (ATR_CUSTOM_DOMAIN=1)
     if os.environ.get("ATR_CUSTOM_DOMAIN") == "1":
